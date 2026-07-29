@@ -14,18 +14,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as CountriesCountryNameRouteImport } from './routes/countries/$countryName'
 
 const IndexLazyRouteImport = createFileRoute('/')()
-const AboutLazyRouteImport = createFileRoute('/about')()
 
 const IndexLazyRoute = IndexLazyRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
-const AboutLazyRoute = AboutLazyRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/about.lazy').then((d) => d.Route))
 const CountriesCountryNameRoute = CountriesCountryNameRouteImport.update({
   id: '/countries/$countryName',
   path: '/countries/$countryName',
@@ -34,31 +28,27 @@ const CountriesCountryNameRoute = CountriesCountryNameRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
-  '/about': typeof AboutLazyRoute
   '/countries/$countryName': typeof CountriesCountryNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
-  '/about': typeof AboutLazyRoute
   '/countries/$countryName': typeof CountriesCountryNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexLazyRoute
-  '/about': typeof AboutLazyRoute
   '/countries/$countryName': typeof CountriesCountryNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/countries/$countryName'
+  fullPaths: '/' | '/countries/$countryName'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/countries/$countryName'
-  id: '__root__' | '/' | '/about' | '/countries/$countryName'
+  to: '/' | '/countries/$countryName'
+  id: '__root__' | '/' | '/countries/$countryName'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
-  AboutLazyRoute: typeof AboutLazyRoute
   CountriesCountryNameRoute: typeof CountriesCountryNameRoute
 }
 
@@ -69,13 +59,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexLazyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/countries/$countryName': {
@@ -90,7 +73,6 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
-  AboutLazyRoute: AboutLazyRoute,
   CountriesCountryNameRoute: CountriesCountryNameRoute,
 }
 export const routeTree = rootRouteImport

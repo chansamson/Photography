@@ -4,14 +4,14 @@ import { countries, uniqueCountryName } from "../data/countriesData";
 export const Route = createRootRoute({
   component: () => (
     <>
-      <nav className="w-7xl flex mx-auto justify-between">
+      <nav className="p-4 w-6xl flex justify-between flex-wrap sticky top-4 bg-white/80 p-2 rounded-md backdrop-blur-xs m-auto border border-stone-50 drop-shadow-lg">
         <a href="/" className="font-bold">
           Logo Here
         </a>
 
         <div className="flex gap-4">
           {uniqueCountryName.map((countryName) => (
-            <div className="relative group">
+            <div className="relative group" key={countryName}>
               <Link
                 key={countryName}
                 to="/countries/$countryName"
@@ -20,11 +20,11 @@ export const Route = createRootRoute({
                 {countryName}
               </Link>
 
-              <ul className="hidden absolute w-100 group-hover:block">
+              <ul className="hidden absolute w-fit group-hover:block bg-white/95 p-2 rounded-md backdrop-blur-xs border border-stone-50 left-2 top-7">
                 {countries
                   .filter((country) => country.name === countryName)
                   .map((country) => (
-                    <li>
+                    <li className="w-fit text-nowrap" key={country.id}>
                       <Link
                         to="/countries/$countryName"
                         params={{ countryName: countryName }}

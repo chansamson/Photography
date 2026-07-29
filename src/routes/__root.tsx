@@ -16,11 +16,12 @@ export const Route = createRootRoute({
                 key={countryName}
                 to="/countries/$countryName"
                 params={{ countryName: countryName }}
+                className="p-2"
               >
                 {countryName}
               </Link>
 
-              <ul className="hidden absolute w-fit group-hover:block bg-white/95 p-2 rounded-md backdrop-blur-xs border border-stone-50 left-2 top-7">
+              <ul className="hidden absolute w-fit group-hover:block bg-white/95 p-3 rounded-md backdrop-blur-xs border border-stone-50 left-2 top-7">
                 {countries
                   .filter((country) => country.name === countryName)
                   .map((country) => (

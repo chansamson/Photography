@@ -21,7 +21,7 @@ function RouteComponent() {
 
   if (city) {
     return (
-      <div className="mt-10 w-7xl m-auto" id="city-page-render">
+      <div className="mt-10 w-7xl m-auto">
         {countries
           .filter((country) => country.city === city)
           .map((country) => (
@@ -40,7 +40,7 @@ function RouteComponent() {
   }
 
   return (
-    <div className="mt-10 w-7xl m-auto" id="default-page-render">
+    <div className="mt-10 w-7xl m-auto columns-sm gap-4">
       {countries
         .filter((country) => country.name === countryName)
         .map((country) => (

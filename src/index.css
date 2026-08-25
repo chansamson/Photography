@@ -1,1 +1,73 @@
 @import "tailwindcss";
+
+.logo-shake-rotate {
+  animation: shake-rotate 16s ease-out 0s infinite normal forwards;
+}
+
+.logo-shake-rotate-alt {
+  animation: shake-rotate-alt 16s ease-out 0s infinite normal forwards;
+}
+
+@keyframes shake-rotate {
+  0%,
+  100% {
+    transform: rotate(0deg);
+    transform-origin: 50% 50%;
+  }
+
+  10% {
+    transform: rotate(8deg);
+  }
+
+  20%,
+  40%,
+  60% {
+    transform: rotate(-10deg);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: rotate(10deg);
+  }
+
+  80% {
+    transform: rotate(-8deg);
+  }
+
+  90% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes shake-rotate-alt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+    transform-origin: 50% 50%;
+  }
+
+  10% {
+    transform: rotate(-8deg);
+  }
+
+  20%,
+  40%,
+  60% {
+    transform: rotate(10deg);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: rotate(-10deg);
+  }
+
+  80% {
+    transform: rotate(8deg);
+  }
+
+  90% {
+    transform: rotate(-8deg);
+  }
+}

@@ -7,14 +7,25 @@ export const Route = createRootRoute({
       <nav className="p-4 w-6xl flex justify-between flex-wrap sticky top-4 bg-white/80 p-2 rounded-md backdrop-blur-xs m-auto border border-stone-50 drop-shadow-lg">
         <a href="/" className="font-bold flex w-[3rem] h-auto relative">
           <img
-            className="logo-shake-rotate-alt"
+            className="logo-shake-rotate"
+            src="/src/assets/chan-face-cut-logo.webp"
+            alt="Image of Chan"
+          />
+
+          <img
+            className="logo-shake-rotate-alt -ml-4"
             src="/src/assets/daichi-cutie-logo.webp"
             alt="Image of Daichi"
           />
           <img
-            className="absolute left-[70%] logo-shake-rotate"
+            className="logo-shake-rotate -ml-4"
             src="/src/assets/ziggy-cutie-logo.webp"
             alt="Image of Ziggy"
+          />
+          <img
+            className="logo-shake-rotate-alt -ml-5 -z-10"
+            src="/src/assets/abby-face-cut-logo.webp"
+            alt="Image of Abby"
           />
         </a>
 
